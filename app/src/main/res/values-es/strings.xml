@@ -1017,6 +1017,7 @@
     <string name="call_connecting">Conectando…</string>
     <string name="call_state_reconnecting">Reconectando…</string>
     <string name="message_not_sent">No enviado</string>
+    <string name="send_blocked_on_linked_devices">Este grupo no permite enviar desde dispositivos vinculados. Usa tu teléfono.</string>
     <string name="message_not_sent_tap_to_retry">No enviado. Toca para reintentar</string>
     <string name="call_call">Llamada</string>
     <string name="call_minimize">Minimizar</string>
@@ -1560,6 +1561,7 @@
     <string name="wa_realtime_real_time_sync">Sincronización en tiempo real (%1$s)</string>
     <string name="wa_realtime_replaced_by_another_active_session">Sustituida por otra sesión activa</string>
     <string name="wa_realtime_rate_limited_cooling_down">Límite de solicitudes (%1$s): en espera</string>
+    <string name="wa_realtime_server_busy">WhatsApp está ocupado ahora. Se reintentará pronto.</string>
     <string name="wa_realtime_update_required_405_clientoutdated">Actualización necesaria (405 ClientOutdated)</string>
     <string name="wa_realtime_temporary_ban">Bloqueo temporal (%1$s)</string>
     <string name="wa_realtime_keeps_whatsapp_syncing_in_real_time">Mantiene WhatsApp sincronizado en tiempo real. Si desactivas «Mostrar notificaciones» aquí, se oculta el aviso fijo sin detener la sincronización ni los avisos de chats.</string>

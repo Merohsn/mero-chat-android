@@ -999,6 +999,7 @@
     <string name="call_connecting">جارٍ الاتصال…</string>
     <string name="call_state_reconnecting">جارٍ إعادة الاتصال…</string>
     <string name="message_not_sent">لم تُرسَل</string>
+    <string name="send_blocked_on_linked_devices">لا تسمح هذه المجموعة بالإرسال من الأجهزة المرتبطة. استخدم هاتفك بدلًا من ذلك.</string>
     <string name="message_not_sent_tap_to_retry">لم تُرسَل. انقر لإعادة المحاولة</string>
     <string name="call_call">مكالمة</string>
     <string name="call_minimize">تصغير</string>
@@ -1545,6 +1546,7 @@
     <string name="wa_realtime_real_time_sync">المزامنة الفورية (%1$s)</string>
     <string name="wa_realtime_replaced_by_another_active_session">تم الاستبدال بجلسة نشطة أخرى</string>
     <string name="wa_realtime_rate_limited_cooling_down">تجاوز حد الطلبات (%1$s) — فترة تهدئة</string>
+    <string name="wa_realtime_server_busy">واتساب مشغول الآن. ستتم إعادة المحاولة قريبًا.</string>
     <string name="wa_realtime_update_required_405_clientoutdated">يلزم التحديث (405 إصدار قديم)</string>
     <string name="wa_realtime_temporary_ban">حظر مؤقت (%1$s)</string>
     <string name="wa_realtime_keeps_whatsapp_syncing_in_real_time">يُبقي واتساب متزامنًا لحظيًا. إيقاف \'إظهار الإشعارات\' هنا يخفي الإشعار الدائم دون إيقاف المزامنة أو تنبيهات الدردشات.</string>
