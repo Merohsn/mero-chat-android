@@ -35,3 +35,6 @@
 -keepclasseswithmembers class com.wa.beastclient.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+
+# WorkManager builds the worker from its class name, so the name has to survive R8.
+-keep class com.wa.beastclient.domain.backup.MeroBackupWorker { <init>(...); }

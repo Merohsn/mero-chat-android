@@ -56,7 +56,7 @@ class WuppConnectionService : ConnectionService() {
     }
 
     private companion object {
-        const val TAG = "Mero ChatConnectionService"
+        const val TAG = "WuppConnectionService"
     }
 }
 
@@ -205,7 +205,7 @@ private object EndpointRequests {
             object : OutcomeReceiver<Void, CallEndpointException> {
                 override fun onResult(result: Void?) = Unit
                 override fun onError(error: CallEndpointException) {
-                    Log.w("Mero ChatConnection", "Audio route change to $route failed: ${error.code}")
+                    Log.w("WuppConnection", "Audio route change to $route failed: ${error.code}")
                 }
             }
         )

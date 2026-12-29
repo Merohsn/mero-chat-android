@@ -732,7 +732,7 @@ class WaRealtimeService : Service() {
         for (id in exportedIds) {
             val msg = runCatching { dao.getMessage(id) }.getOrNull() ?: continue
             if (!isStickerMedia(msg.msgType, "")) continue
-            val name = "Mero Chat_${msg.id.take(12)}.jpg"
+            val name = "Wupp_${msg.id.take(12)}.jpg"
             removed += runCatching {
                 ctx.contentResolver.delete(
                     android.provider.MediaStore.Images.Media.getContentUri(android.provider.MediaStore.VOLUME_EXTERNAL_PRIMARY),

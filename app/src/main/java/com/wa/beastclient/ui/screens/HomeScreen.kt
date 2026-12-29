@@ -7369,6 +7369,7 @@ private fun ToolsVaultTab(
     var showProfileEditorDialog by remember { mutableStateOf(false) }
     var showDiagnosticsLogsDialog by rememberSaveable { mutableStateOf(false) }
     var showAboutDialog by rememberSaveable { mutableStateOf(false) }
+    var showBackupDialog by rememberSaveable { mutableStateOf(false) }
     var pendingViewOnceModeToggle by remember { mutableStateOf<Boolean?>(null) }
     // #349: (feature key, feature name, what to do after Continue)
     var pendingExperimental by remember { mutableStateOf<Triple<String, String, () -> Unit>?>(null) }
@@ -9371,8 +9372,15 @@ private fun ToolsVaultTab(
                             title = appString(R.string.ui_sticker_studio_sticker_studio),
                             subtitle = appString(R.string.home_create_transparent_webp_stickers),
                             badgeText = if (customStickerCount > 0) "$customStickerCount" else null,
-                            position = ExpressiveSegmentPosition.BOTTOM,
+                            position = ExpressiveSegmentPosition.MIDDLE,
                             onClick = onOpenStickerStudio
+                        )
+                        ExpressiveSegmentedActionRow(
+                            icon = WuppGlyphs.Vault,
+                            title = appString(R.string.mero_backup_row_title),
+                            subtitle = appString(R.string.mero_backup_row_sub),
+                            position = ExpressiveSegmentPosition.BOTTOM,
+                            onClick = { showBackupDialog = true }
                         )
                     }
                 }
@@ -9718,6 +9726,12 @@ private fun ToolsVaultTab(
     if (showAboutDialog) {
         com.wa.beastclient.ui.components.MeroAboutDialog(
             onDismiss = { showAboutDialog = false }
+        )
+    }
+
+    if (showBackupDialog) {
+        com.wa.beastclient.ui.components.MeroBackupDialog(
+            onDismiss = { showBackupDialog = false }
         )
     }
 

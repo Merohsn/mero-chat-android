@@ -621,7 +621,7 @@ object EagerMediaVault {
         displayName: String,
         mimeType: String
     ): Pair<String, String> {
-        val cleanName = displayName.trim().ifBlank { "Mero Chat_file.bin" }
+        val cleanName = displayName.trim().ifBlank { "Wupp_file.bin" }
         val rawMime = mimeType.trim()
         val ext = cleanName.substringAfterLast('.', "").lowercase()
         val inferredMime = DOWNLOAD_MIME_BY_EXT[ext]
