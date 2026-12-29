@@ -122,6 +122,26 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Screenshot script
+        run: |
+          ls -lh apk
+          cat > shot.sh <<'SHOT'
+          set -euxo pipefail
+          adb wait-for-device
+          adb shell settings put global window_animation_scale 0
+          APK="$(ls apk/*x86_64*.apk | head -1)"
+          echo "installing $APK"
+          adb install -r -g "$APK"
+          adb shell am start -n com.mero.chat/com.wa.beastclient.MainActivity
+          sleep 35
+          adb exec-out screencap -p > shot-1-first-screen.png
+          adb shell input swipe 540 1800 540 700 300 || true
+          sleep 6
+          adb exec-out screencap -p > shot-2-after-scroll.png
+          adb shell pm list packages | grep mero || true
+          adb logcat -d -s AndroidRuntime:E | tail -40 || true
+          SHOT
+
       - name: Boot emulator, install, screenshot
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -131,18 +151,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            set -euxo pipefail
-            adb wait-for-device
-            adb shell settings put global window_animation_scale 0
-            APK=$(ls apk/*x86_64*.apk | head -1)
-            adb install -r -g "$APK"
-            adb shell am start -n com.mero.chat/com.wa.beastclient.MainActivity
-            sleep 25
-            adb exec-out screencap -p > shot-1-first-screen.png
-            adb shell input swipe 540 1600 540 400 300 || true
-            sleep 5
-            adb exec-out screencap -p > shot-2.png
+          script: bash shot.sh
 
       - uses: actions/upload-artifact@v4
         with:
