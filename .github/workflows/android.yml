@@ -133,13 +133,15 @@ jobs:
           echo "installing $APK"
           adb install -r -g "$APK"
           adb shell am start -n com.mero.chat/com.wa.beastclient.MainActivity
-          sleep 35
-          adb exec-out screencap -p > shot-1-first-screen.png
-          adb shell input swipe 540 1800 540 700 300 || true
-          sleep 6
-          adb exec-out screencap -p > shot-2-after-scroll.png
+          sleep 30
+          adb exec-out screencap -p > shot-1-welcome.png
+          # "Continue anyway" under the permission list
+          adb shell input tap 540 2164
+          sleep 8
+          adb exec-out screencap -p > shot-2-next.png
+          adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" || true
           adb shell pm list packages | grep mero || true
-          adb logcat -d -s AndroidRuntime:E | tail -40 || true
+          adb logcat -d -s AndroidRuntime:E | tail -30 || true
           SHOT
 
       - name: Boot emulator, install, screenshot
