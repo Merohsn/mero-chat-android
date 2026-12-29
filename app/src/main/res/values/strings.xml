@@ -2416,7 +2416,7 @@
     <string name="mero_backup_restore">Restore from a backup</string>
     <string name="mero_backup_restore_sub">Puts that session and its chats back on this phone.</string>
     <string name="mero_backup_restore_warn_title">Restore this backup?</string>
-    <string name="mero_backup_restore_warn">Everything Mero Chat has on this phone is replaced with the backup, and the app restarts. Your phone's WhatsApp is not touched.</string>
+    <string name="mero_backup_restore_warn">Everything Mero Chat has on this phone is replaced with the backup, and the app restarts. Your phone\'s WhatsApp is not touched.</string>
     <string name="mero_backup_auto">Automatic backup</string>
     <string name="mero_backup_auto_title">Back up on its own</string>
     <string name="mero_backup_auto_sub">Writes a backup into the folder you choose, and keeps only the newest ones.</string>
