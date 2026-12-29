@@ -2336,4 +2336,5 @@
     <string name="mero_backup_restore_failed">فشلت الاستعادة: %1$s</string>
     <string name="mero_backup_row_title">النسخ الاحتياطي والاستعادة</string>
     <string name="mero_backup_row_sub">احفظ الجلسة المرتبطة والمحادثات في ملف تملكه</string>
+    <string name="mero_send_pace_notice">Mero Chat يبطئ إرسال رسائلك قليلا حتى لا تبدو الرسائل المتتابعة إرسالا آليا لواتساب.</string>
 </resources>

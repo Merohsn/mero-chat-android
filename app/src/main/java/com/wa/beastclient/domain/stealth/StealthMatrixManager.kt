@@ -190,12 +190,12 @@ const val STICKER_SIZE_DEFAULT_DP = 150
 const val STICKER_SIZE_MAX_DP = 200
 
 data class GlobalStealthConfig(
-    val ghostPresence: Boolean = true,
+    val ghostPresence: Boolean = false,
     val ghostOutboundGuardPrompt: Boolean = false,
     val hideReadReceipts: Boolean = false,
     val blueTicksAfterReply: Boolean = false,
-    val hidePlayedReceipts: Boolean = true,
-    val hideTypingRecording: Boolean = true,
+    val hidePlayedReceipts: Boolean = false,
+    val hideTypingRecording: Boolean = false,
     val antiDeleteEnabled: Boolean = true,
     val disappearingImmunity: Boolean = true,
     /** Messages forwarded from Wupp go out as new messages, without WhatsApp's "Forwarded" label. */
@@ -268,7 +268,7 @@ data class GlobalStealthConfig(
     val hiddenGalleryJids: Set<String> = emptySet(),
     val visibleGalleryJids: Set<String> = emptySet(),
     val primaryLastSeenEpochMs: Long = System.currentTimeMillis(),
-    val callBackendMode: CallBackendMode = CallBackendMode.ALWAYS_READY,
+    val callBackendMode: CallBackendMode = CallBackendMode.SMART_WARM,
     val callPipTapAction: CallPipTapAction = CallPipTapAction.SWAP_LAYOUT,
     val suppressIncomingRingWhenOfficialInstalled: Boolean = false,
     val officialCallMuteConfirmed: Boolean = false,
@@ -664,11 +664,11 @@ object StealthMatrixManager {
 
     private fun readConfigFromPrefs(prefs: SharedPreferences, now: Long): GlobalStealthConfig =
         GlobalStealthConfig(
-            ghostPresence = prefs.getBoolean(KEY_GHOST_PRESENCE, true),
+            ghostPresence = prefs.getBoolean(KEY_GHOST_PRESENCE, false),
             hideReadReceipts = prefs.getBoolean(KEY_HIDE_READ, false),
             blueTicksAfterReply = prefs.getBoolean(KEY_BLUE_TICKS_AFTER_REPLY, false),
-            hidePlayedReceipts = prefs.getBoolean(KEY_HIDE_PLAYED, true),
-            hideTypingRecording = prefs.getBoolean(KEY_HIDE_TYPING, true),
+            hidePlayedReceipts = prefs.getBoolean(KEY_HIDE_PLAYED, false),
+            hideTypingRecording = prefs.getBoolean(KEY_HIDE_TYPING, false),
             antiDeleteEnabled = prefs.getBoolean(KEY_ANTI_DELETE, true),
             ghostOutboundGuardPrompt = prefs.getBoolean(KEY_GHOST_GUARD_PROMPT, false),
             disappearingImmunity = prefs.getBoolean(KEY_DISAPPEARING_IMMUNITY, true),

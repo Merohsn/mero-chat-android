@@ -1158,6 +1158,9 @@ object MessageOutbox {
         // Part A4.5: every try goes under the id the message was written with. A blank one would
         // let the bridge pick a new id on each try, and a retry could arrive as a second copy.
         check(messageId.isNotBlank()) { "queued message has no id" }
+        // Ceiling on the sending rate: a linked device that machine-guns messages is what gets
+        // an account looked at. A message over the ceiling waits, it is never dropped.
+        SendRateGuard.awaitTurn(context)
         WaRealtimeService.markChatReadBeforeOutboundReplyIfNeeded(dao, send.chatJid)
         sendQuoteHint(dao, send)
         val sentId = when (send) {

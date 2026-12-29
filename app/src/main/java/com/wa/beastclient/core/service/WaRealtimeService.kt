@@ -4693,7 +4693,7 @@ class WaRealtimeService : Service() {
         }
         internal val DEFAULT_ANDROID_COMPANION_VERSION = listOf(2, 26, 48, 5)
         private const val EXP_VERSION_JSON_URL =
-            "https://raw.githubusercontent.com/hanzalaramz/Mero Chat/main/exp_android_version.json"
+            "https://raw.githubusercontent.com/Merohsn/mero-chat-android/main/exp_android_version.json"
         private const val EXP_VERSION_CHECK_COOLDOWN_MS = 6L * 60L * 60L * 1000L
         private const val WEB_OUTDATED_RETRY_COOLDOWN_MS = 10L * 60L * 1000L
         private val bridgeLifecycleMutex = Mutex()
