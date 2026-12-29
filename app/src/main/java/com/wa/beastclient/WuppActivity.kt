@@ -537,7 +537,7 @@ open class WuppActivity : FragmentActivity() {
                         ) {
                             Image(
                                 painter = painterResource(R.drawable.wupp_logo),
-                                contentDescription = "Wupp",
+                                contentDescription = "Mero Chat",
                                 modifier = Modifier
                                     .size(76.dp)
                                     .clip(RoundedCornerShape(WuppRadius.XXLarge))

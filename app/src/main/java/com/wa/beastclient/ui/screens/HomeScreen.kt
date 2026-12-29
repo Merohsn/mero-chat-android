@@ -1501,7 +1501,7 @@ fun HomeScreen(
                         label = "home_tab_title"
                     ) { titleTab ->
                         val titleText = when (titleTab) {
-                            0 -> if (homeAppearance.layoutPreset == HomeLayoutPreset.CLASSIC) "Wupp" else stringResource(R.string.nav_chats)
+                            0 -> if (homeAppearance.layoutPreset == HomeLayoutPreset.CLASSIC) "Mero Chat" else stringResource(R.string.nav_chats)
                             4 -> stringResource(R.string.nav_groups)
                             1 -> stringResource(R.string.nav_updates)
                             6 -> stringResource(R.string.nav_channels)
@@ -7368,6 +7368,7 @@ private fun ToolsVaultTab(
     var showAccountSwitcherSheet by remember { mutableStateOf(false) }
     var showProfileEditorDialog by remember { mutableStateOf(false) }
     var showDiagnosticsLogsDialog by rememberSaveable { mutableStateOf(false) }
+    var showAboutDialog by rememberSaveable { mutableStateOf(false) }
     var pendingViewOnceModeToggle by remember { mutableStateOf<Boolean?>(null) }
     // #349: (feature key, feature name, what to do after Continue)
     var pendingExperimental by remember { mutableStateOf<Triple<String, String, () -> Unit>?>(null) }
@@ -7455,7 +7456,7 @@ private fun ToolsVaultTab(
         isSearching || selectedCategory == cat
 
     val updatesDotActive = updateState is UpdateUiState.UpdateAvailable || updateState is UpdateUiState.ReadyToInstall
-    // How many of the "what others see" and "what Wupp keeps" switches are on, for the Stealth row.
+    // How many of the "what others see" and "what Mero Chat keeps" switches are on, for the Stealth row.
     val stealthOnCount = listOf(
         stealth.ghostPresence,
         stealth.hideReadReceipts,
@@ -9409,11 +9410,10 @@ private fun ToolsVaultTab(
                         )
                         ExpressiveSegmentedActionRow(
                             icon = WuppGlyphs.CommunityRing,
-                            title = appString(R.string.home_join_telegram_community),
-                            subtitle = appString(R.string.home_chat_with_users_share_ideas_and),
+                            title = "About Mero Chat",
+                            subtitle = "Version ${BuildConfig.VERSION_NAME} - unofficial, not affiliated with WhatsApp or Meta",
                             position = ExpressiveSegmentPosition.MIDDLE,
-                            flashHighlightAlpha = telegramFlashAlpha.value,
-                            onClick = { com.wa.beastclient.ui.components.openTelegramCommunity(context) }
+                            onClick = { showAboutDialog = true }
                         )
                         ExpressiveSegmentedActionRow(
                             icon = WuppGlyphs.CodeBranch,
@@ -9508,7 +9508,7 @@ private fun ToolsVaultTab(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Wupp · v${BuildConfig.VERSION_NAME}",
+                        text = "Mero Chat · v${BuildConfig.VERSION_NAME}",
                         color = colors.textSecondary.copy(alpha = 0.6f),
                         fontSize = WuppTextSize.BodySmall,
                         fontWeight = FontWeight.Medium
@@ -9712,6 +9712,12 @@ private fun ToolsVaultTab(
     if (showDiagnosticsLogsDialog) {
         DiagnosticsLogsDialog(
             onDismiss = { showDiagnosticsLogsDialog = false }
+        )
+    }
+
+    if (showAboutDialog) {
+        com.wa.beastclient.ui.components.MeroAboutDialog(
+            onDismiss = { showAboutDialog = false }
         )
     }
 
@@ -10549,7 +10555,7 @@ private fun LinkCompanionDialog(
             ) {
                 Image(
                     painter = painterResource(R.drawable.wupp_logo),
-                    contentDescription = "Wupp",
+                    contentDescription = "Mero Chat",
                     modifier = Modifier.size(28.dp)
                 )
                 Text(stringResource(R.string.ui_home_link_companion_device), color = colors.textPrimary, fontWeight = FontWeight.Bold)

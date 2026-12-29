@@ -8,8 +8,8 @@
         android:shortcutLongLabel="@string/shortcut_camera_long"
         android:shortcutDisabledMessage="@string/shortcut_unavailable">
         <intent
-            android:action="com.wupp.app.action.SHORTCUT_CAMERA"
-            android:targetPackage="com.wupp.app"
+            android:action="com.mero.chat.action.SHORTCUT_CAMERA"
+            android:targetPackage="com.mero.chat"
             android:targetClass="com.wa.beastclient.WuppActivity" />
     </shortcut>
 
@@ -21,8 +21,8 @@
         android:shortcutLongLabel="@string/shortcut_new_chat_long"
         android:shortcutDisabledMessage="@string/shortcut_unavailable">
         <intent
-            android:action="com.wupp.app.action.SHORTCUT_NEW_CHAT"
-            android:targetPackage="com.wupp.app"
+            android:action="com.mero.chat.action.SHORTCUT_NEW_CHAT"
+            android:targetPackage="com.mero.chat"
             android:targetClass="com.wa.beastclient.WuppActivity" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
@@ -35,8 +35,8 @@
         android:shortcutLongLabel="@string/shortcut_settings_long"
         android:shortcutDisabledMessage="@string/shortcut_unavailable">
         <intent
-            android:action="com.wupp.app.action.SHORTCUT_SETTINGS"
-            android:targetPackage="com.wupp.app"
+            android:action="com.mero.chat.action.SHORTCUT_SETTINGS"
+            android:targetPackage="com.mero.chat"
             android:targetClass="com.wa.beastclient.WuppActivity" />
     </shortcut>
 </shortcuts>

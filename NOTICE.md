@@ -1,5 +1,15 @@
 # Notices
 
+## Mero Chat
+
+Mero Chat is a modified version of Wupp, made by Amr Hassan. It is distributed under the same
+licence, GPL-3.0-or-later, and its source is published at
+https://github.com/Merohsn/mero-chat-android. The Wupp name and logo are not used.
+
+Changes from Wupp: renamed app and package (`com.mero.chat`), Mero Chat icon, own About screen,
+English and Arabic only, the upstream community links removed, and the additions noted in the
+commit history.
+
 ## License
 
 Copyright (c) 2026 Wupp Contributors

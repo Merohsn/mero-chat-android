@@ -357,7 +357,7 @@ private fun HomeAppearanceLivePreview(cfg: HomeAppearanceConfig) {
                         ) {
                             WuppBrandMark(accent = accent, size = 20.dp)
                             Text(
-                                text = "Wupp",
+                                text = "Mero Chat",
                                 color = colors.textPrimary,
                                 fontSize = WuppTextSize.Title,
                                 fontWeight = FontWeight.Bold

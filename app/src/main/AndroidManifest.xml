@@ -125,149 +125,14 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Talk"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_talk"
-            android:roundIcon="@mipmap/ic_launcher_talk"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Feather"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_feather"
-            android:roundIcon="@mipmap/ic_launcher_feather"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Kite"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_kite"
-            android:roundIcon="@mipmap/ic_launcher_kite"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Parrot"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_parrot"
-            android:roundIcon="@mipmap/ic_launcher_parrot"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Private"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_private"
-            android:roundIcon="@mipmap/ic_launcher_private"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Stealth"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_stealth"
-            android:roundIcon="@mipmap/ic_launcher_stealth"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Quote"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_quote"
-            android:roundIcon="@mipmap/ic_launcher_quote"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Crane"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_crane"
-            android:roundIcon="@mipmap/ic_launcher_crane"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
-        <activity-alias
-            android:name=".launcher.Line"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_line"
-            android:roundIcon="@mipmap/ic_launcher_line"
-            android:targetActivity=".WuppActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
 
         <activity
             android:name=".BubbleChatActivity"

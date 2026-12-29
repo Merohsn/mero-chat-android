@@ -48,10 +48,10 @@ object AppShortcutManager {
     const val SHORTCUT_ID_SETTINGS = "shortcut_settings"
     const val SHORTCUT_ID_CAMERA = "shortcut_camera"
 
-    const val ACTION_SHORTCUT_NEW_CHAT = "com.wupp.app.action.SHORTCUT_NEW_CHAT"
-    const val ACTION_SHORTCUT_SETTINGS = "com.wupp.app.action.SHORTCUT_SETTINGS"
-    const val ACTION_SHORTCUT_CAMERA = "com.wupp.app.action.SHORTCUT_CAMERA"
-    const val ACTION_SHORTCUT_OPEN_CHAT = "com.wupp.app.action.SHORTCUT_OPEN_CHAT"
+    const val ACTION_SHORTCUT_NEW_CHAT = "com.mero.chat.action.SHORTCUT_NEW_CHAT"
+    const val ACTION_SHORTCUT_SETTINGS = "com.mero.chat.action.SHORTCUT_SETTINGS"
+    const val ACTION_SHORTCUT_CAMERA = "com.mero.chat.action.SHORTCUT_CAMERA"
+    const val ACTION_SHORTCUT_OPEN_CHAT = "com.mero.chat.action.SHORTCUT_OPEN_CHAT"
 
     const val EXTRA_SHORTCUT_ACCOUNT_ID = "shortcut_account_id"
 

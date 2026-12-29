@@ -26,7 +26,7 @@ val detectedGithubRepo: String = runCatching {
 val wuppGithubRepo: String = (
     (project.findProperty("WUPP_GITHUB_REPO") as? String)?.takeIf { detectedGithubRepo.isBlank() && it.contains("/") }
         ?: detectedGithubRepo.ifBlank {
-            (project.findProperty("WUPP_GITHUB_REPO") as? String).orEmpty().ifBlank { "hanzalaramz/Wupp" }
+            (project.findProperty("WUPP_GITHUB_REPO") as? String).orEmpty().ifBlank { "Merohsn/mero-chat-android" }
         }
     ).replace("\"", "")
 
@@ -59,7 +59,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.wupp.app"
+        applicationId = "com.mero.chat"
         minSdk = 26
         // Play Protect warns about apps whose target is more than two Android versions behind
         // the phone ("built for an older version of Android"). Keep this within two of the latest.
@@ -90,7 +90,7 @@ android {
         abi {
             isEnable = true
             reset()
-            include("arm64-v8a")
+            include("arm64-v8a", "x86_64")
             isUniversalApk = true
         }
     }
@@ -168,7 +168,7 @@ androidComponents {
             val abiLabel = abiFilter ?: "universal"
             (output as? com.android.build.api.variant.impl.VariantOutputImpl)
                 ?.outputFileName
-                ?.set("Wupp-${wuppVersionName}-${abiLabel}${suffix}.apk")
+                ?.set("MeroChat-${wuppVersionName}-${abiLabel}${suffix}.apk")
         }
     }
 }

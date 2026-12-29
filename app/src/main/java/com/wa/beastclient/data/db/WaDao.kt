@@ -715,7 +715,7 @@ interface WaDao {
     @Query("SELECT username FROM contact_usernames WHERE jid IN (:jids) AND username != '' ORDER BY updated_at DESC LIMIT 1")
     fun observeUsernameFor(jids: List<String>): Flow<String?>
 
-    // "Clear history when I close Wupp" (#272): only entries logged at or before the cutoff.
+    // "Clear history when I close Mero Chat" (#272): only entries logged at or before the cutoff.
     @Query(
         "SELECT id FROM messages WHERE is_deleted_by_sender = 1 " +
             "AND (CASE WHEN deleted_at > 0 THEN deleted_at ELSE timestamp END) <= :cutoffMs " +

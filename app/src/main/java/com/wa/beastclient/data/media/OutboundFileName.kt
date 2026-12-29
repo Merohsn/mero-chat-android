@@ -5,7 +5,7 @@ private val BAD_NAME_CHARS = setOf('/', '\\', ':', '*', '?', '"', '<', '>', '|')
 
 /**
  * The file name a shared or picked document goes out with. WhatsApp shows the sender's real
- * name ("Invoice.pdf"), so Wupp keeps [displayName] and only cleans it up: no folders, no
+ * name ("Invoice.pdf"), so Mero Chat keeps [displayName] and only cleans it up: no folders, no
  * characters a file system refuses, a sensible length, and an extension when it has none.
  * [extFromMime] is the extension the file's type suggests ("pdf"), used only as a fallback.
  */

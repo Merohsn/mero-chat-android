@@ -313,7 +313,7 @@ class CallAudioController(
     private fun acquireCallLocks() {
         if (callCpuLock?.isHeld != true) {
             callCpuLock = runCatching {
-                powerManager?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Wupp:CallCpu")?.apply {
+                powerManager?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Mero Chat:CallCpu")?.apply {
                     setReferenceCounted(false)
                     acquire(CALL_LOCK_TIMEOUT_MS)
                 }
@@ -328,7 +328,7 @@ class CallAudioController(
                 } else {
                     android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF
                 }
-                wifi?.createWifiLock(mode, "Wupp:CallWifi")?.apply {
+                wifi?.createWifiLock(mode, "Mero Chat:CallWifi")?.apply {
                     setReferenceCounted(false)
                     acquire()
                 }
@@ -357,7 +357,7 @@ class CallAudioController(
             val pm = powerManager ?: return
             @Suppress("DEPRECATION")
             val created = if (pm.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) {
-                pm.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "Wupp:CallProximityLock")
+                pm.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "Mero Chat:CallProximityLock")
             } else null
             proximityWakeLock = created
             created
