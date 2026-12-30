@@ -276,7 +276,7 @@ data class GlobalStealthConfig(
     val pureBlackOled: Boolean = false,
     /** Switch between a light and a dark theme with the phone's own dark mode. */
     val followSystemTheme: Boolean = false,
-    val dynamicMaterialYou: Boolean = false,
+    val dynamicMaterialYou: Boolean = true,
     val fontStyle: WuppFontStyle = WuppFontStyle.ROBO_CLEAN,
     val customFontPath: String = "",
     val bubbleCornerRadiusDp: Int = 15,
@@ -743,7 +743,7 @@ object StealthMatrixManager {
             antiCallMode = AntiCallMode.fromStorageKey(prefs.getString(KEY_ANTI_CALL_MODE, null)),
             pureBlackOled = prefs.getBoolean(KEY_PURE_BLACK_OLED, false),
             followSystemTheme = prefs.getBoolean(KEY_FOLLOW_SYSTEM_THEME, false),
-            dynamicMaterialYou = prefs.getBoolean(KEY_DYNAMIC_MATERIAL_YOU, false),
+            dynamicMaterialYou = prefs.getBoolean(KEY_DYNAMIC_MATERIAL_YOU, true),
             fontStyle = WuppFontStyle.fromStorageKey(
                 prefs.getString(KEY_FONT_STYLE, null),
                 prefs.getBoolean(KEY_USE_SYSTEM_FONT, false)
