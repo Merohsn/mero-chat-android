@@ -2439,4 +2439,10 @@
     <string name="mero_backup_row_title">Backup and restore</string>
     <string name="mero_backup_row_sub">Keep the linked session and the chats in a file you own</string>
     <string name="mero_send_pace_notice">Mero Chat is pacing your messages for a moment, so a burst of sends does not look automated to WhatsApp.</string>
+    <string name="wupp_accent_color_lime_label">Lime</string>
+    <string name="wupp_accent_color_teal_label">Teal</string>
+    <string name="wupp_accent_color_indigo_label">Indigo</string>
+    <string name="wupp_accent_color_tangerine_label">Tangerine</string>
+    <string name="wupp_accent_color_magenta_label">Magenta</string>
+    <string name="wupp_accent_color_slate_label">Slate</string>
 </resources>

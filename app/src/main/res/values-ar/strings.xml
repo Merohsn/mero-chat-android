@@ -2337,4 +2337,10 @@
     <string name="mero_backup_row_title">النسخ الاحتياطي والاستعادة</string>
     <string name="mero_backup_row_sub">احفظ الجلسة المرتبطة والمحادثات في ملف تملكه</string>
     <string name="mero_send_pace_notice">Mero Chat يبطئ إرسال رسائلك قليلا حتى لا تبدو الرسائل المتتابعة إرسالا آليا لواتساب.</string>
+    <string name="wupp_accent_color_lime_label">ليموني</string>
+    <string name="wupp_accent_color_teal_label">أزرق مخضر</string>
+    <string name="wupp_accent_color_indigo_label">نيلي</string>
+    <string name="wupp_accent_color_tangerine_label">يوسفي</string>
+    <string name="wupp_accent_color_magenta_label">أرجواني فاقع</string>
+    <string name="wupp_accent_color_slate_label">رمادي مزرق</string>
 </resources>

@@ -129,7 +129,13 @@ enum class WuppAccentColor(
     ROSE("rose", R.string.wupp_accent_color_rose_label, 0xFFE11D48L, 0xFFF43F5EL),
     AMBER("amber", R.string.wupp_accent_color_amber_label, 0xFFD97706L, 0xFFF59E0BL),
     CYAN("cyan", R.string.wupp_accent_color_cyan_label, 0xFF0891B2L, 0xFF06B6D4L),
-    PINK("pink", R.string.wupp_accent_color_pink_label, 0xFFDB2777L, 0xFFEC4899L);
+    PINK("pink", R.string.wupp_accent_color_pink_label, 0xFFDB2777L, 0xFFEC4899L),
+    LIME("lime", R.string.wupp_accent_color_lime_label, 0xFF65A30DL, 0xFF84CC16L),
+    TEAL("teal", R.string.wupp_accent_color_teal_label, 0xFF0D9488L, 0xFF14B8A6L),
+    INDIGO("indigo", R.string.wupp_accent_color_indigo_label, 0xFF4F46E5L, 0xFF6366F1L),
+    TANGERINE("tangerine", R.string.wupp_accent_color_tangerine_label, 0xFFEA580CL, 0xFFF97316L),
+    MAGENTA("magenta", R.string.wupp_accent_color_magenta_label, 0xFFC026D3L, 0xFFD946EFL),
+    SLATE("slate", R.string.wupp_accent_color_slate_label, 0xFF475569L, 0xFF64748BL);
 
     val label: String get() = appString(labelRes)
 
