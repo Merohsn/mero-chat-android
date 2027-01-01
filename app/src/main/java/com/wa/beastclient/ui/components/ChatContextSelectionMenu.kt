@@ -164,6 +164,9 @@ internal fun resolveChatContextMenuLayout(chat: ChatEntity, canSelect: Boolean =
     val isChannel = chat.jid.endsWith("@newsletter", ignoreCase = true)
     val primary = listOf(
         ChatContextMenuAction.PIN_UNPIN,
+        // Starring used to sit behind this menu's own "more" button, one level deeper than any
+        // other chat action, which is why nobody found it. It belongs next to Pin.
+        ChatContextMenuAction.FAVORITE_UNFAVORITE,
         ChatContextMenuAction.MUTE_UNMUTE,
         ChatContextMenuAction.MARK_UNREAD_READ,
         ChatContextMenuAction.DELETE,
@@ -171,7 +174,6 @@ internal fun resolveChatContextMenuLayout(chat: ChatEntity, canSelect: Boolean =
     )
     val more = buildList {
         add(ChatContextMenuAction.ARCHIVE_UNARCHIVE)
-        add(ChatContextMenuAction.FAVORITE_UNFAVORITE)
         if (!isChannel) {
             add(ChatContextMenuAction.QUICK_CONTROLS)
         }

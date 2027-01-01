@@ -80,7 +80,7 @@ class ChatContextSelectionMenuTest {
         assertFalse(ChatContextMenuAction.QUICK_CONTROLS in channelLayout.primaryActions)
         assertFalse(ChatContextMenuAction.QUICK_CONTROLS in channelLayout.moreActions)
         assertTrue(ChatContextMenuAction.ARCHIVE_UNARCHIVE in channelLayout.moreActions)
-        assertTrue(ChatContextMenuAction.FAVORITE_UNFAVORITE in channelLayout.moreActions)
+        assertTrue(ChatContextMenuAction.FAVORITE_UNFAVORITE in channelLayout.primaryActions)
     }
 
     @Test
