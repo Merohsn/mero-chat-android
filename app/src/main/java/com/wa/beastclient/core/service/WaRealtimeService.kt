@@ -6704,37 +6704,48 @@ class WaRealtimeService : Service() {
             // about him, so the request goes out either way and the answer is whatever the
             // server decides to send.
             if (!AppVisibilityTracker.isAnyScreenVisible) return
-            // Most one-to-one chats are stored under their @lid id now, and presence is answered
-            // on the phone-number id. Ask on both: whichever one the server accepts comes back,
-            // and handlePresence puts it on the chat row either way.
-            val targets = buildList {
-                add(clean)
-                if (clean.endsWith("@lid")) {
-                    val pn = persistedLidToPn[clean]
-                        ?: persistedLidToPn[clean.substringBefore("@")]
-                    if (!pn.isNullOrBlank()) {
-                        add(if (pn.contains("@")) pn else "$pn@s.whatsapp.net")
-                    }
+            companionScope.launch {
+                // Ask on every id of the person, not just the one the row is stored under: a
+                // chat is kept under its @lid as often as its phone number, the engine knows
+                // aliases our own map may have missed, and presence is answered on the number.
+                // Whichever id the server answers, handlePresence puts it on the row.
+                val ctx = instance?.applicationContext
+                val aliases = if (ctx == null) {
+                    emptyList()
+                } else {
+                    runCatching { findKnownAliasesFor(ctx, clean) }.getOrDefault(emptyList())
                 }
-            }.distinct()
-            val now = SystemClock.elapsedRealtime()
-            targets.forEach { target ->
-                val last = presenceSubscribedAt[target]
-                if (last != null && now - last < PRESENCE_RESUBSCRIBE_MS) return@forEach
-                val lastSent = presenceLastSentAt[target]
-                if (lastSent != null && now - lastSent < PRESENCE_MIN_GAP_MS) return@forEach
-                presenceSubscribedAt[target] = now
-                presenceLastSentAt[target] = now
-                companionScope.launch {
+                val targets = (listOf(clean) + aliases)
+                    .map { it.trim() }
+                    .filter { it.isNotBlank() && isPresenceSubscribable(it, ownJid) }
+                    .distinct()
+                val now = SystemClock.elapsedRealtime()
+                for (target in targets) {
+                    val last = presenceSubscribedAt[target]
+                    if (last != null && now - last < PRESENCE_RESUBSCRIBE_MS) continue
+                    val lastSent = presenceLastSentAt[target]
+                    if (lastSent != null && now - lastSent < PRESENCE_MIN_GAP_MS) continue
+                    presenceSubscribedAt[target] = now
+                    presenceLastSentAt[target] = now
+                    // Logged both ways: whether the request actually left the phone is the one
+                    // fact that has been missing every time we asked why no presence arrives.
                     runCatching { Whatsbridge.subscribeContactPresence(target) }
+                        .onSuccess {
+                            com.wa.beastclient.core.logging.AppLogManager.log(
+                                "INFO", "Presence", "presence subscribe sent for $target"
+                            )
+                        }
                         .onFailure {
                             presenceSubscribedAt.remove(target)
                             Log.w(TAG, "subscribePresenceForChat failed for $target: ${it.message}")
+                            com.wa.beastclient.core.logging.AppLogManager.log(
+                                "WARN", "Presence", "presence subscribe failed for $target: ${it.message}"
+                            )
                         }
                 }
-            }
-            if (presenceLastSentAt.size > 500) {
-                presenceLastSentAt.entries.removeIf { now - it.value > PRESENCE_RESUBSCRIBE_MS }
+                if (presenceLastSentAt.size > 500) {
+                    presenceLastSentAt.entries.removeIf { now - it.value > PRESENCE_RESUBSCRIBE_MS }
+                }
             }
         }
 
