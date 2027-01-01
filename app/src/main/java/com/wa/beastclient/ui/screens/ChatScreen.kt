@@ -1977,18 +1977,19 @@ internal fun ChatScreen(
                                                 isChannel -> appString(R.string.chat_public_channel)
                                                 chat?.isGroup == true && groupMembersSubtitle.isNotBlank() -> groupMembersSubtitle
                                                 livePresence.isOnline -> stringResource(R.string.chat_status_online)
-                                                // #789: WhatsApp only sends online / last seen to people who show as
-                                                // online themselves, so with Ghost Mode on nothing ever arrives. Say
-                                                // why instead of an old last seen or a blank line.
+                                                // A real last seen wins over the explanation. Ghost Mode decides
+                                                // whether OUR presence goes out; it does not stop WhatsApp sending
+                                                // theirs, and hiding a value that did arrive is how this line used to
+                                                // swallow it (#789). The hint is only for when nothing came back.
+                                                lastSeen > 0L -> appString(
+                                                    R.string.chat_last_seen,
+                                                    formatLastSeenWhen(lastSeen, includeSeconds = showSeconds, use24Hour = use24Hour)
+                                                )
                                                 showsGhostLastSeenHint(
                                                     ghostModeOn = stealthConfig.ghostPresence,
                                                     chatJid = chatJid,
                                                     ownJid = bridgeStatus.ownJid
                                                 ) -> stringResource(R.string.chat_last_seen_hidden_ghost)
-                                                lastSeen > 0L -> appString(
-                                                    R.string.chat_last_seen,
-                                                    formatLastSeenWhen(lastSeen, includeSeconds = showSeconds, use24Hour = use24Hour)
-                                                )
                                                 effectiveAbout.isNotBlank() -> effectiveAbout
                                                 else -> ""
                                             }

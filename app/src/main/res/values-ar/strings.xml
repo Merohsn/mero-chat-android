@@ -521,7 +521,7 @@
     <string name="ui_home_select_all">تحديد الكل</string>
     <string name="ui_home_linked_devices">الأجهزة المرتبطة</string>
     <string name="ui_home_switch_account">تبديل الحساب</string>
-    <string name="ui_home_starred_messages">الرسائل المميزة بنجمة</string>
+    <string name="ui_home_starred_messages">المفضلة</string>
     <string name="ui_home_crash_log_captured">تم حفظ سجل عطل</string>
     <string name="ui_home_wupp_saved_a_crash_report">حفظ Mero Chat تقرير عطل من جلستك السابقة لتتمكن من حفظه أو مشاركته مع المطورين.</string>
     <string name="ui_home_view_share_logs">عرض / مشاركة السجلات</string>

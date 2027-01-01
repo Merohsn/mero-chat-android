@@ -552,7 +552,7 @@
     <string name="ui_home_select_all">Select all</string>
     <string name="ui_home_linked_devices">Linked devices</string>
     <string name="ui_home_switch_account">Switch account</string>
-    <string name="ui_home_starred_messages">Starred messages</string>
+    <string name="ui_home_starred_messages">Favorites</string>
     <string name="ui_home_crash_log_captured">Crash log captured</string>
     <string name="ui_home_wupp_saved_a_crash_report">Mero Chat saved a crash report from your previous session so you can save or share it with developers.</string>
     <string name="ui_home_view_share_logs">View / Share Logs</string>

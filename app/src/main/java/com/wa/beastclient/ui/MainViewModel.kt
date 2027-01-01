@@ -285,6 +285,27 @@ internal fun canPinMoreChats(
     return alreadyPinnedSet.size + additionalPins <= MAX_PINNED_CHATS
 }
 
+/**
+ * Makes sure the user's own chat has a row in the list. WhatsApp keeps a "Message yourself" chat
+ * that can be pinned and starred like any other; here the row was only invented inside the contact
+ * picker, so pins and stars on it had nothing to land on. The preview says what the row is,
+ * because there is no message in it until he writes one.
+ */
+internal suspend fun ensureSelfChatRow(dao: WaDao, selfJid: String, ownName: String) {
+    if (selfJid.isBlank()) return
+    if (dao.getChat(selfJid) != null) return
+    val digits = selfJid.substringBefore("@")
+    val name = ownName.trim().takeIf { it.isNotBlank() }?.let { "$it (You)" } ?: "+$digits (You)"
+    dao.upsertChat(
+        ChatEntity(
+            jid = selfJid,
+            name = name,
+            aboutText = appString(R.string.home_message_yourself),
+            lastMessagePreview = appString(R.string.home_message_yourself)
+        )
+    )
+}
+
 /** Archived-screen scope: only honored when chats and groups are shown in separate tabs. */
 internal fun resolveArchivedGroupFilter(separateGroupsAndChats: Boolean, requested: Boolean?): Boolean? =
     if (separateGroupsAndChats) requested else null
@@ -630,6 +651,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     init {
+        // His own chat belongs in the list, like WhatsApp's "Message yourself". It was only ever
+        // made up on the fly for the contact picker, so with no row of its own there was nothing
+        // in the list to pin or star, and pinning himself looked like it did nothing.
+        viewModelScope.launch {
+            allChatsIncludingArchived.collectLatest { chats ->
+                val ownJid = bridgeStatus.value.ownJid
+                val selfJid = StealthMatrixManager.canonicalSelfChatJid(ownJid)
+                if (selfJid.isBlank()) return@collectLatest
+                if (chats.any { StealthMatrixManager.isSelfChatJid(it.jid, ownJid) }) return@collectLatest
+                val activeDao = dao
+                withContext(Dispatchers.IO) {
+                    val ownName = runCatching {
+                        JSONObject(
+                            com.wa.beastclient.core.service.AccountDataCache
+                                .read(appContext, com.wa.beastclient.data.db.AccountCacheEntity.OWN_PROFILE)?.json ?: "{}"
+                        ).optString("pushName")
+                    }.getOrDefault("")
+                    runCatching { ensureSelfChatRow(activeDao, selfJid, ownName) }
+                }
+            }
+        }
         // Settings restored from a backup can name chats that were not synced yet. Apply those
         // chat settings once the chats show up. collectLatest + delay acts as a debounce.
         viewModelScope.launch {
@@ -1846,7 +1888,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun toggleFavoriteChat(chat: ChatEntity) {
         viewModelScope.launch(Dispatchers.IO) {
-            dao.updateFavorite(chat.jid, !chat.isFavorite)
+            // Same alias trap as pins: the row on screen can be listed under a jid the database
+            // doesn't hold, and then the star was written to nothing.
+            val rowJid = pinRowJid(chat.jid)
+            dao.updateFavorite(rowJid, !chat.isFavorite)
         }
     }
 
