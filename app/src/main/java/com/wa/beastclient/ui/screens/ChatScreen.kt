@@ -99,6 +99,7 @@ import androidx.compose.material.icons.automirrored.rounded.Reply
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AlternateEmail
 import androidx.compose.material.icons.rounded.Call
@@ -2126,6 +2127,22 @@ internal fun ChatScreen(
                                             onClick = {
                                                 ui.showOverflow = false
                                                 chat?.let { viewModel.togglePinChat(it) }
+                                            }
+                                        )
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    if (stealthConfig.ghostPresence) appString(R.string.chat_freeze_off)
+                                                    else appString(R.string.chat_freeze_on)
+                                                )
+                                            },
+                                            leadingIcon = { Icon(Icons.Rounded.AcUnit, null) },
+                                            onClick = {
+                                                ui.showOverflow = false
+                                                // Same stored flag the Settings switch writes, and it
+                                                // reaches the bridge at once, so the header line and the
+                                                // session follow in the same tap.
+                                                viewModel.setGhostMode(!stealthConfig.ghostPresence, chatJid)
                                             }
                                         )
                                         DropdownMenuItem(

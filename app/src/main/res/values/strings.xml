@@ -45,6 +45,10 @@
     <string name="home_filter_favorites">Favorites</string>
     <string name="home_filter_locked">Locked</string>
     <string name="home_empty_chats">No chats yet</string>
+    <string name="chat_freeze_on">Freeze (hide my last seen)</string>
+    <string name="chat_freeze_off">Unfreeze (share my last seen)</string>
+    <string name="chat_freeze_toast_on">Frozen: your last seen is hidden</string>
+    <string name="chat_freeze_toast_off">Unfrozen: your last seen is shared again</string>
     <string name="home_empty_favorites_title">No favourites yet</string>
     <string name="home_empty_favorites_body">Long-press a chat, then tap Add to Favorites.</string>
     <string name="chat_favorite_added">Added to Favorites</string>

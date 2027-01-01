@@ -1911,6 +1911,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Freeze / unfreeze from inside a chat. It writes the same stored flag the Settings switch
+     * writes and tells the bridge in the same call, so the chat header, the list and the session
+     * cannot disagree, and the header line changes on the tap rather than on the next sync.
+     */
+    fun setGhostMode(enabled: Boolean, refreshChatJid: String? = null) {
+        viewModelScope.launch(Dispatchers.IO) {
+            WaRealtimeService.setGhostPresence(enabled)
+            if (!enabled && !refreshChatJid.isNullOrBlank()) {
+                // The session only just became available, and WhatsApp does not push a contact's
+                // presence until something changes, so ask again now instead of waiting for the
+                // next chat open. This runs after the available stanza has gone out.
+                WaRealtimeService.clearPresenceSubscriptions()
+                WaRealtimeService.subscribePresenceForChat(refreshChatJid, bridgeStatus.value.ownJid)
+            }
+            showToast(appString(if (enabled) R.string.chat_freeze_toast_on else R.string.chat_freeze_toast_off))
+        }
+    }
+
     fun setChatLock(chatJid: String, locked: Boolean) {
         viewModelScope.launch(Dispatchers.IO) {
             dao.updateChatLock(chatJid, locked)
