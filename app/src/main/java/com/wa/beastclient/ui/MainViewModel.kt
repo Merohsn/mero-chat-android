@@ -2014,7 +2014,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun togglePinChat(chat: ChatEntity) {
         val isLocalPin = hasLocalPin(chat.jid)
         viewModelScope.launch(Dispatchers.IO) {
-            val syncedPinned = dao.getChat(chat.jid)?.isPinned == true
+            // The list can hand us a jid that has no row while the same chat sits under its
+            // LID or phone alias, which is how a pinned chat (his own chat especially) could
+            // look like it refused to pin. Follow the alias to the row that exists.
+            val rowJid = pinRowJid(chat.jid)
+            val syncedPinned = dao.getChat(rowJid)?.isPinned == true
             if (isLocalPin) {
                 setLocalPin(chat.jid, pinned = false)
                 if (!syncedPinned) return@launch
@@ -2030,10 +2034,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 showToast(appString(R.string.local_pin_added, MAX_PINNED_CHATS))
                 return@launch
             }
-            dao.updatePinned(chat.jid, targetPinned, if (targetPinned) System.currentTimeMillis() else 0L)
-            if (targetPinned) unarchiveForPin(chat.jid, tellWhatsApp = false)
-            WaRealtimeService.syncChatPin(getApplication(), chat.jid, targetPinned)
+            dao.updatePinned(rowJid, targetPinned, if (targetPinned) System.currentTimeMillis() else 0L)
+            if (targetPinned) unarchiveForPin(rowJid, tellWhatsApp = false)
+            WaRealtimeService.syncChatPin(getApplication(), rowJid, targetPinned)
         }
+    }
+
+    /**
+     * The chat row to pin for [jid]: the jid itself when it has a row, otherwise whichever
+     * LID or phone alias of it does. Falls back to [jid] so an unknown chat still gets its pin.
+     */
+    private suspend fun pinRowJid(jid: String): String {
+        if (dao.getChat(jid) != null) return jid
+        val lidToPn = WaRealtimeService.persistedLidToPn
+        val candidates = buildList {
+            lidToPn[jid]?.let { add(it) }
+            lidToPn.entries.firstOrNull { it.value == jid }?.let { add(it.key) }
+        }
+        return candidates.firstOrNull { it.isNotBlank() && dao.getChat(it) != null } ?: jid
     }
 
     fun pinChats(jids: Collection<String>, pinned: Boolean) {

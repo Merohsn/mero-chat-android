@@ -6662,9 +6662,11 @@ class WaRealtimeService : Service() {
             val clean = if (server.isBlank()) trimmed else "${trimmed.substringBefore("@").substringBefore(":")}@$server"
             if (!isPresenceSubscribable(clean, ownJid)) return
             if (StealthMatrixManager.config.value.offlineMode) return
-            // Ghost Mode shows you as offline, and WhatsApp doesn't send presence to an offline
-            // client (#789), so this would be a request with no answer.
-            if (StealthMatrixManager.config.value.ghostPresence) return
+            // Ghost Mode used to skip this, on the assumption that WhatsApp ignores presence
+            // requests from a client that reports itself offline (#789). He wants to see other
+            // people's last seen while his own stays frozen, and subscribing publishes nothing
+            // about him, so the request goes out either way and the answer is whatever the
+            // server decides to send.
             if (!AppVisibilityTracker.isAnyScreenVisible) return
             val now = SystemClock.elapsedRealtime()
             val last = presenceSubscribedAt[clean]
