@@ -767,8 +767,14 @@ pub(crate) async fn send_own_presence(
     } else {
         PresenceStatus::Available
     };
-    if client.presence().set(status).await.is_ok() {
-        runtime.own_presence_sent.store(code, Ordering::Release);
+    match client.presence().set(status).await {
+        Ok(()) => runtime.own_presence_sent.store(code, Ordering::Release),
+        // Swallowing this is how "no last seen for anyone" stayed invisible for three builds:
+        // the most common reason is a session that has no push name yet.
+        Err(err) => runtime.emit_log(format!(
+            "[DIAG] own presence ({}) refused: {err}",
+            if unavailable { "unavailable" } else { "available" }
+        )),
     }
 }
 

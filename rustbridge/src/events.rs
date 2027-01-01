@@ -293,9 +293,17 @@ pub async fn handle_sdk_event(runtime: Arc<BridgeRuntime>, event: Arc<Event>, cl
                 }
             }
 
-            if runtime.ghost_presence.load(Ordering::Relaxed) {
-                crate::client::send_own_presence(&runtime, &client, true).await;
-            }
+            // Reconcile our own presence on every connect, both ways. The flag already folds
+            // Ghost Mode together with whether a screen is open. Sending `unavailable` alone was
+            // the whole of this before, so a session that was not hiding anything never announced
+            // `available` at all — and WhatsApp does not send a client other people's presence
+            // until that client is available itself, which is why nothing ever arrived for him.
+            crate::client::send_own_presence(
+                &runtime,
+                &client,
+                runtime.ghost_presence.load(Ordering::Relaxed),
+            )
+            .await;
         }
         Event::Disconnected(disc) => {
             runtime.last_disconnect_ms.store(crate::runtime::now_millis(), Ordering::Release);
@@ -954,11 +962,18 @@ pub async fn handle_sdk_event(runtime: Arc<BridgeRuntime>, event: Arc<Event>, cl
             }
         }
         Event::SelfPushNameUpdated(update) => {
-            if runtime.ghost_presence.load(Ordering::Relaxed) {
-                // Setting the name announces you online, so "offline" has to go out again.
-                runtime.own_presence_sent.store(1, Ordering::Release);
-                crate::client::send_own_presence(&runtime, &client, true).await;
-            }
+            // A session cannot send presence at all until it has a push name, so the connect-time
+            // send above can fail on a fresh link. This is where it is retried, and it goes out
+            // both ways: setting the name announces you online, so a hidden session has to say
+            // "unavailable" again, and a visible one has to say "available" so the server starts
+            // sending it other people's presence.
+            runtime.own_presence_sent.store(0, Ordering::Release);
+            crate::client::send_own_presence(
+                &runtime,
+                &client,
+                runtime.ghost_presence.load(Ordering::Relaxed),
+            )
+            .await;
             // The app keeps its own profile in its database (Part A3.11); update the saved name
             // so the profile screen shows it without asking WhatsApp again.
             runtime.emit_json_async(
