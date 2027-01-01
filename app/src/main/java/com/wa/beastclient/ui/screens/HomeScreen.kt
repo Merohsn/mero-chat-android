@@ -1936,7 +1936,10 @@ fun HomeScreen(
                                     homeAppearance = homeAppearance,
                                     reducedMotion = isReducedMotion,
                                     showSeconds = showSeconds,
-                                    hideStealthBadges = stealth.hideStealthStatusBadges,
+                                    // Ghost Mode hides every presence mark in the list too, including a
+                                    // last seen stored before he froze: he asked for no last seen while
+                                    // freezing, and the row pill and the online line are exactly that.
+                                    hideStealthBadges = stealth.hideStealthStatusBadges || stealth.ghostPresence,
                                     groupFilterMode = tabGroupFilterMode,
                                     chatLists = chatLists,
                                     selectedListId = if (isGroupsTab) selectedGroupsListId else selectedListId,
@@ -2110,7 +2113,7 @@ fun HomeScreen(
                     homeAppearance = homeAppearance,
                     reducedMotion = isReducedMotion,
                     showSeconds = showSeconds,
-                    hideStealthBadges = stealth.hideStealthStatusBadges,
+                    hideStealthBadges = stealth.hideStealthStatusBadges || stealth.ghostPresence,
                     background = Color.Transparent,
                     bottomPadding = contentBottomPad,
                     onRowBoundsChanged = recordRowBounds,
