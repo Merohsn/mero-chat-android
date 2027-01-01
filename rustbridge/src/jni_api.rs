@@ -731,6 +731,22 @@ pub extern "system" fn Java_com_wa_bridge_whatsbridge_Whatsbridge_nativePinChat<
 }
 
 #[unsafe(no_mangle)]
+pub extern "system" fn Java_com_wa_bridge_whatsbridge_Whatsbridge_nativeSetFavoriteChats<'a>(
+    mut env: JNIEnv<'a>,
+    _cls: JClass<'a>,
+    jids_csv: JString<'a>,
+) {
+    let c = jstr(&mut env, &jids_csv);
+    let Some(rt) = get_rt(&mut env) else { return };
+    if let Err(e) = rt
+        .rt
+        .block_on(messaging::set_favorite_chats_remote(&rt, &c))
+    {
+        throw_rt(&mut env, &e);
+    }
+}
+
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_wa_bridge_whatsbridge_Whatsbridge_nativeMuteChat<'a>(
     mut env: JNIEnv<'a>,
     _cls: JClass<'a>,

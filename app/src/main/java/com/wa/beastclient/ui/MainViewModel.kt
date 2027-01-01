@@ -1893,9 +1893,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val rowJid = pinRowJid(chat.jid)
             val favorite = !chat.isFavorite
             dao.updateFavorite(rowJid, favorite)
+            pushFavoritesToWhatsApp()
             // The star lives in a long-press menu, so without an answer there is no way to tell a
             // saved star from a tap that hit nothing. Say which it was.
             showToast(appString(if (favorite) R.string.chat_favorite_added else R.string.chat_favorite_removed))
+        }
+    }
+
+    /**
+     * WhatsApp keeps the real favourites list, shared with the phone's Favorites screen and with
+     * calls, so every change is sent as the complete list rather than a delta. Failure is not
+     * fatal: the star is already saved here, and the next sync carries it again.
+     */
+    private suspend fun pushFavoritesToWhatsApp() {
+        runCatching {
+            com.wa.bridge.whatsbridge.Whatsbridge.setFavoriteChats(dao.favoriteJids().joinToString(","))
         }
     }
 
@@ -2333,6 +2345,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (jids.isEmpty()) return
         viewModelScope.launch(Dispatchers.IO) {
             jids.forEach { dao.updateFavorite(it, favorite) }
+            pushFavoritesToWhatsApp()
         }
     }
 

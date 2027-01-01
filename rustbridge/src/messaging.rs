@@ -3407,6 +3407,31 @@ pub async fn set_chat_pin_remote(
     }
 }
 
+/// Replaces WhatsApp's own favourites list (the one the phone's Favorites screen shows and the
+/// one shared with calls). The engine writes the complete ordered list in one app-state
+/// mutation, so this takes all of it; an empty list clears it.
+pub async fn set_favorite_chats_remote(
+    runtime: &BridgeRuntime,
+    jids_csv: &str,
+) -> Result<(), String> {
+    let client = runtime
+        .client_arc()
+        .ok_or_else(|| "client not connected".to_string())?;
+    let mut chats = Vec::new();
+    for raw in jids_csv.split(',') {
+        let trimmed = raw.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        chats.push(parse_jid_flexible(trimmed)?);
+    }
+    client
+        .chat_actions()
+        .set_favorites(&chats)
+        .await
+        .map_err(|e| format!("set_favorites failed: {e}"))
+}
+
 pub async fn set_chat_mute_remote(
     runtime: &BridgeRuntime,
     chat_jid_str: &str,

@@ -390,6 +390,12 @@ object Whatsbridge {
     @JvmStatic
     fun pinChat(chatJid: String, pinned: Boolean) = nativePinChat(chatJid, pinned)
 
+    /**
+     * Replaces WhatsApp's own favourites list. The engine writes the whole ordered list in one
+     * app-state mutation, so pass every favourite, not a delta. An empty string clears it.
+     */
+    fun setFavoriteChats(jidsCsv: String) = nativeSetFavoriteChats(jidsCsv)
+
     @JvmStatic
     fun muteChat(chatJid: String, muted: Boolean) = nativeMuteChat(chatJid, muted)
 
@@ -773,6 +779,8 @@ object Whatsbridge {
         deleteMedia: Boolean
     )
     private external fun nativePinChat(chatJid: String, pinned: Boolean)
+
+    private external fun nativeSetFavoriteChats(jidsCsv: String)
     private external fun nativeMuteChat(chatJid: String, muted: Boolean)
     private external fun nativeArchiveChat(chatJid: String, archived: Boolean)
     private external fun nativeMarkReadManual(

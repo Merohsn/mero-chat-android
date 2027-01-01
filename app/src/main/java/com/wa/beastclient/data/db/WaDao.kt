@@ -545,6 +545,27 @@ interface WaDao {
     @Query("UPDATE chats SET is_favorite = :favorite WHERE jid = :chatJid")
     suspend fun updateFavorite(chatJid: String, favorite: Boolean)
 
+    /** Every chat starred here, for the whole-list write WhatsApp's app state expects. */
+    @Query("SELECT jid FROM chats WHERE is_favorite = 1")
+    suspend fun favoriteJids(): List<String>
+
+    @Query("UPDATE chats SET is_favorite = 1 WHERE jid = :chatJid")
+    suspend fun markFavorite(chatJid: String)
+
+    @Query("UPDATE chats SET is_favorite = 0 WHERE is_favorite = 1")
+    suspend fun clearAllFavorites()
+
+    /**
+     * Makes the local stars match WhatsApp's own favourites list, which is the authority: it is
+     * what the phone's Favorites screen shows and what syncs to the other devices. Chats the list
+     * does not name lose the star here too, so the two apps cannot drift apart.
+     */
+    @Transaction
+    suspend fun reconcileFavorites(jids: Collection<String>) {
+        clearAllFavorites()
+        jids.forEach { markFavorite(it) }
+    }
+
     @Query("UPDATE chats SET is_locked = :locked WHERE jid = :chatJid")
     suspend fun updateChatLock(chatJid: String, locked: Boolean)
 

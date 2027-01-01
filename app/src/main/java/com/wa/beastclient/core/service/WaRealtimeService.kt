@@ -1946,6 +1946,7 @@ class WaRealtimeService : Service() {
             "FAVORITE_STICKERS" -> com.wa.beastclient.data.media.StickerFavoritesStore
                 .getInstance(applicationContext)
                 .applySynced(com.wa.beastclient.data.media.parseSyncedFavoriteStickers(json))
+            "FAVORITES_UPDATE" -> handleFavoritesUpdate(json)
             "USERNAMES_UPDATE" -> handleUsernamesUpdate(json)
             "MESSAGE_PIN_IN_CHAT" -> handleMessagePinInChat(json)
             "VIEW_ONCE_STRIPPED" -> handleViewOnceStripped(json)
@@ -3903,6 +3904,41 @@ class WaRealtimeService : Service() {
             .toSet()
         val receipts = dao.getGroupReceipts(messageId).associate { it.participantJid to it.status }
         return aggregateGroupReceiptStatus(members, ownJids, receipts) ?: receiptType
+    }
+
+    /**
+     * WhatsApp's own favourites list arrived: from the phone, or from another linked device.
+     * It is the authority for the star, so the local flags are made to match it, including
+     * clearing stars the list no longer holds. Both ids of a chat are marked, because the row can
+     * be stored under its LID or its phone number.
+     */
+    private suspend fun handleFavoritesUpdate(json: JSONObject) {
+        val arr = json.optJSONArray("ids") ?: return
+        val wanted = LinkedHashSet<String>(arr.length() * 2)
+        for (i in 0 until arr.length()) {
+            val raw = stripJidDevice(arr.optString(i).trim())
+            if (raw.isBlank()) continue
+            val clean = canonicalizeAndMergeAlias(raw, "").ifBlank { raw }
+            if (clean.isBlank()) continue
+            wanted.add(clean)
+            persistedLidToPn[clean]?.takeIf { it.isNotBlank() }?.let { wanted.add(it) }
+            persistedLidToPn.entries.firstOrNull { it.value == clean }?.key?.let { wanted.add(it) }
+        }
+        val prefs = applicationContext.getSharedPreferences("mero_favorites", android.content.Context.MODE_PRIVATE)
+        if (!prefs.getBoolean("merged_with_whatsapp_v1", false)) {
+            // First list after this version. A star he set here before WhatsApp knew about it
+            // would otherwise be wiped by the first sync, so keep it, send the union up once,
+            // and from then on WhatsApp's list is the only authority.
+            val local = runCatching { dao.favoriteJids() }.getOrDefault(emptyList())
+            val union = LinkedHashSet(wanted).apply { addAll(local) }
+            runCatching { dao.reconcileFavorites(union) }
+            runCatching {
+                com.wa.bridge.whatsbridge.Whatsbridge.setFavoriteChats(union.joinToString(","))
+            }
+            prefs.edit().putBoolean("merged_with_whatsapp_v1", true).apply()
+            return
+        }
+        runCatching { dao.reconcileFavorites(wanted) }
     }
 
     private suspend fun handlePresence(json: JSONObject) {
@@ -6668,22 +6704,37 @@ class WaRealtimeService : Service() {
             // about him, so the request goes out either way and the answer is whatever the
             // server decides to send.
             if (!AppVisibilityTracker.isAnyScreenVisible) return
+            // Most one-to-one chats are stored under their @lid id now, and presence is answered
+            // on the phone-number id. Ask on both: whichever one the server accepts comes back,
+            // and handlePresence puts it on the chat row either way.
+            val targets = buildList {
+                add(clean)
+                if (clean.endsWith("@lid")) {
+                    val pn = persistedLidToPn[clean]
+                        ?: persistedLidToPn[clean.substringBefore("@")]
+                    if (!pn.isNullOrBlank()) {
+                        add(if (pn.contains("@")) pn else "$pn@s.whatsapp.net")
+                    }
+                }
+            }.distinct()
             val now = SystemClock.elapsedRealtime()
-            val last = presenceSubscribedAt[clean]
-            if (last != null && now - last < PRESENCE_RESUBSCRIBE_MS) return
-            val lastSent = presenceLastSentAt[clean]
-            if (lastSent != null && now - lastSent < PRESENCE_MIN_GAP_MS) return
-            presenceSubscribedAt[clean] = now
-            presenceLastSentAt[clean] = now
+            targets.forEach { target ->
+                val last = presenceSubscribedAt[target]
+                if (last != null && now - last < PRESENCE_RESUBSCRIBE_MS) return@forEach
+                val lastSent = presenceLastSentAt[target]
+                if (lastSent != null && now - lastSent < PRESENCE_MIN_GAP_MS) return@forEach
+                presenceSubscribedAt[target] = now
+                presenceLastSentAt[target] = now
+                companionScope.launch {
+                    runCatching { Whatsbridge.subscribeContactPresence(target) }
+                        .onFailure {
+                            presenceSubscribedAt.remove(target)
+                            Log.w(TAG, "subscribePresenceForChat failed for $target: ${it.message}")
+                        }
+                }
+            }
             if (presenceLastSentAt.size > 500) {
                 presenceLastSentAt.entries.removeIf { now - it.value > PRESENCE_RESUBSCRIBE_MS }
-            }
-            companionScope.launch {
-                runCatching { Whatsbridge.subscribeContactPresence(clean) }
-                    .onFailure {
-                        presenceSubscribedAt.remove(clean)
-                        Log.w(TAG, "subscribePresenceForChat failed for $clean: ${it.message}")
-                    }
             }
         }
 

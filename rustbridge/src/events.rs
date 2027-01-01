@@ -765,6 +765,25 @@ pub async fn handle_sdk_event(runtime: Arc<BridgeRuntime>, event: Arc<Event>, cl
         Event::FavoriteStickerUpdate(fav) => {
             crate::sticker_sync::handle_favorite_update(&runtime, fav).await;
         }
+        Event::FavoritesUpdate(fav) => {
+            // WhatsApp's own Favorites list, the one shared with the phone and with calls. It
+            // reaches the engine already and used to stop here, which is why a star set in Mero
+            // Chat never appeared in WhatsApp.
+            let ids: Vec<String> = fav
+                .action
+                .favorites
+                .iter()
+                .filter_map(|f| f.id.as_ref())
+                .map(|id| canonical_jid_str(id))
+                .collect();
+            runtime.emit_json_async(
+                "FAVORITES_UPDATE",
+                json!({
+                    "ids": ids,
+                    "timestamp": fav.timestamp.as_millis(),
+                }),
+            ).await;
+        }
         Event::PinUpdate(pin) => {
             let alt_jid = resolve_chat_alt_jid(&client, &pin.jid).await;
             runtime.emit_json_async(

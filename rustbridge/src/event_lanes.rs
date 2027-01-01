@@ -147,6 +147,7 @@ pub const EVENT_LANE_TABLE: &[(&str, EventLane)] = &[
     ("MEDIA_DOWNLOAD_STATUS", EventLane::Normal),
     ("STICKER_ACTION", EventLane::Normal),
     ("FAVORITE_STICKERS", EventLane::Normal),
+    ("FAVORITES_UPDATE", EventLane::Normal),
     ("MEMBER_LABEL_UPDATE", EventLane::Normal),
     // --- Merge: typing, presence, online, last seen (latest per chat key) ---
     ("PRESENCE", EventLane::Merge),
@@ -201,6 +202,7 @@ pub fn lane_for_event(event_type: &str) -> EventLane {
         | "MEDIA_DOWNLOAD_STATUS"
         | "STICKER_ACTION"
         | "FAVORITE_STICKERS"
+        | "FAVORITES_UPDATE"
         | "MEMBER_LABEL_UPDATE" => EventLane::Normal,
 
         // Merge
