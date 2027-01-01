@@ -45,6 +45,10 @@
     <string name="home_filter_favorites">Favorites</string>
     <string name="home_filter_locked">Locked</string>
     <string name="home_empty_chats">No chats yet</string>
+    <string name="home_empty_favorites_title">No favourites yet</string>
+    <string name="home_empty_favorites_body">Long-press a chat, then tap Add to Favorites.</string>
+    <string name="chat_favorite_added">Added to Favorites</string>
+    <string name="chat_favorite_removed">Removed from Favorites</string>
     <string name="home_empty_updates">No status updates yet</string>
 
     <!-- Chat Actions -->

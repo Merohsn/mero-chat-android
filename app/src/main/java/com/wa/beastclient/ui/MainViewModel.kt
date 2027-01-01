@@ -1891,7 +1891,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             // Same alias trap as pins: the row on screen can be listed under a jid the database
             // doesn't hold, and then the star was written to nothing.
             val rowJid = pinRowJid(chat.jid)
-            dao.updateFavorite(rowJid, !chat.isFavorite)
+            val favorite = !chat.isFavorite
+            dao.updateFavorite(rowJid, favorite)
+            // The star lives in a long-press menu, so without an answer there is no way to tell a
+            // saved star from a tap that hit nothing. Say which it was.
+            showToast(appString(if (favorite) R.string.chat_favorite_added else R.string.chat_favorite_removed))
         }
     }
 

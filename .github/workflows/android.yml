@@ -86,8 +86,8 @@ jobs:
         run: |
           gradle assembleRelease \
             -PWUPP_GITHUB_REPO=${{ github.repository }} \
-            -PWUPP_VERSION_NAME=0.1.6 \
-            -PWUPP_VERSION_CODE=1105
+            -PWUPP_VERSION_NAME=0.1.7 \
+            -PWUPP_VERSION_CODE=1106
 
       - name: List APKs
         run: ls -lh app/build/outputs/apk/release/

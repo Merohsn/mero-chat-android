@@ -41,6 +41,10 @@
     <string name="home_filter_favorites">المفضلة</string>
     <string name="home_filter_locked">المقفلة</string>
     <string name="home_empty_chats">لا توجد دردشات بعد</string>
+    <string name="home_empty_favorites_title">لا توجد مفضلة بعد</string>
+    <string name="home_empty_favorites_body">اضغط مطولاً على دردشة ثم اختر إضافة إلى المفضلة.</string>
+    <string name="chat_favorite_added">أُضيفت إلى المفضلة</string>
+    <string name="chat_favorite_removed">أُزيلت من المفضلة</string>
     <string name="home_empty_updates">لا توجد تحديثات حالة بعد</string>
     <string name="chat_action_pin">تثبيت الدردشة</string>
     <string name="chat_action_unpin">إلغاء تثبيت الدردشة</string>

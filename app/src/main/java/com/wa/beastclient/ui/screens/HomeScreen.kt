@@ -4189,6 +4189,7 @@ private fun ChatsTabContent(
                         Text(
                             text = when {
                                 syncingNow -> appString(R.string.home_syncing_your_conversations)
+                                selectedChip == HomeFilterChip.FAVORITES -> appString(R.string.home_empty_favorites_title)
                                 bridgeStatus.connectionState == "CONNECTED" -> appString(R.string.home_empty_chats)
                                 else -> appString(R.string.home_your_chats_will_appear_here)
                             },
@@ -4198,7 +4199,11 @@ private fun ChatsTabContent(
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = stringResource(R.string.ui_home_your_synced_conversations_will_appear),
+                            text = if (selectedChip == HomeFilterChip.FAVORITES) {
+                                appString(R.string.home_empty_favorites_body)
+                            } else {
+                                stringResource(R.string.ui_home_your_synced_conversations_will_appear)
+                            },
                             color = colors.textSecondary,
                             fontSize = WuppTextSize.Body
                         )
